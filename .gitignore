@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Temporary files created by the grading step
+program.py
+
+# Model weights and caches (never commit these)
+*.safetensors
+*.bin
+.cache/
+hf_cache/
+
+# Secrets
+.env
+hf_token.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
