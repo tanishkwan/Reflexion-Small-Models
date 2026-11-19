@@ -1,6 +1,6 @@
 # Locked Experimental Design
 
-*Locked: 16 November 2026*
+*Locked: 16 November 2026. Amended: 19 November 2026 (added the oracle-feedback diagnostic).*
 
 ## Question
 Small models are known to struggle with self-correction. Is that because their reflections are poor, or because their self-generated tests are unreliable?
@@ -28,6 +28,23 @@ Small models are known to struggle with self-correction. Is that because their r
 4. Hand-labeled reflection categories (~50 samples)
 
 Self-test correctness is checked after the experiments, against the canonical solution, for analysis only. The model never sees it.
+
+## Diagnostic condition: Reflexion with oracle feedback
+
+**Why:** in normal Reflexion, the reflection is written in response to the self-tests. If the self-tests are wrong, the reflection is misled too, so the two causes are tangled. To separate them, we change only one thing: the source of the feedback.
+
+| | Normal Reflexion | Oracle Reflexion (diagnostic) |
+|---|---|---|
+| Attempt 1 | shared | shared (same code) |
+| Feedback ("you failed, this test broke") | model's own self-tests | HumanEval+ hidden tests, shown in the same format |
+| Reflection, retry, max 3 attempts | identical | identical |
+
+**How to read it:**
+- Oracle helps a lot, normal Reflexion doesn't → the self-tests (signal) are the bottleneck
+- Neither helps → the reflection or the repair step is the bottleneck
+- Both help → small models can reflect usefully
+
+**Reporting rule:** oracle Reflexion uses hidden-test feedback inside the loop, so its accuracy is **not a valid pass@1 score**. It is reported in a separate diagnostic table as "oracle-feedback accuracy", never in the main pass@1 table, and only used to locate the bottleneck.
 
 ## Out of scope (for this paper)
 Rust / other languages, MBPP, a "no self-tests" condition (already shown harmful in the Reflexion ablation). Possible bonuses: one small reasoning model, LiveCodeBench.

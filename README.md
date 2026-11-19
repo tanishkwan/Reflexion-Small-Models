@@ -41,6 +41,8 @@ When small models fail to benefit from Reflexion, we want to know which link bre
 
 The Retry → EPM → Reflexion ladder isolates what the written reflection adds beyond simply seeing the previous attempt.
 
+**Diagnostic: Reflexion with oracle feedback.** Identical to Reflexion, except the failure feedback comes from the hidden tests instead of the model's own tests. Because the model receives hidden-test feedback, this is *not* a valid pass@1 score. It is reported separately and used only to tell apart the two possible bottlenecks: unreliable self-tests vs. unhelpful reflections.
+
 ### Self-tests
 
 The model writes its own unit tests from the problem description. Tests with invalid syntax are filtered out (AST parse), and up to 6 are kept. Self-tests are generated once per problem per seed and shared by all methods, and attempt 1 is shared too, so methods differ only in what happens after a failure.
@@ -51,6 +53,7 @@ The model writes its own unit tests from the problem description. Tests with inv
 2. **Self-test confusion matrix** (TP / FN / FP / TN): how reliable is the model as its own grader?
 3. **False-negative recovery:** when a wrong test fails correct code, does the model keep its code or break it?
 4. **Qualitative reflection analysis:** a hand-labeled sample of reflections, categorized by failure type
+5. **Bottleneck diagnosis:** Reflexion with self-tests vs. Reflexion with oracle feedback
 
 ## Repository structure
 
