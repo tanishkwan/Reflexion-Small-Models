@@ -24,7 +24,7 @@ When small models fail to benefit from Reflexion, we want to know which link bre
 | | |
 |---|---|
 | **Models** | Qwen2.5-Coder-1.5B-Instruct, Qwen2.5-Coder-7B-Instruct |
-| **Benchmark** | HumanEval+ (164 problems) |
+| **Benchmark** | HumanEval+ (164 problems), graded with the official EvalPlus checker |
 | **Attempt budget** | Max 3 code attempts, identical for every method |
 | **Seeds** | 3, reported as mean ± std |
 | **Sampling** | temperature 0.7, top_p 0.95 |
