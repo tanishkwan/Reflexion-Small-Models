@@ -68,7 +68,7 @@ docs/        Research design notes
 
 - [x] Literature review and experimental design
 - [x] Baseline pipeline (generation → hidden-test grading → logging)
-- [ ] Self-test generation + Retry / EPM / Reflexion loops
+- [x] Self-test generation + Retry / EPM / Reflexion loops (10-problem pipeline check)
 - [ ] Full runs (2 models × 4 methods × 3 seeds)
 - [ ] Analysis
 - [ ] Preprint
