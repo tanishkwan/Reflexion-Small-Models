@@ -69,6 +69,7 @@ docs/        Research design notes
 - [x] Literature review and experimental design
 - [x] Baseline pipeline (generation → hidden-test grading → logging)
 - [x] Self-test generation + Retry / EPM / Reflexion loops (10-problem pipeline check)
+- [x] Oracle-feedback diagnostic + batched generation (notebook v3)
 - [ ] Full runs (2 models × 4 methods × 3 seeds)
 - [ ] Analysis
 - [ ] Preprint
